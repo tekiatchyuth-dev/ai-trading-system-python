@@ -1,0 +1,80 @@
+system:
+  name: "Multi-Agent AI Trading System"
+  version: "1.0.0"
+  log_level: "INFO"
+  paper_trading: true
+
+broker:
+  active: "mock"  # Options: mock, zerodha, angelone
+  zerodha:
+    api_key: ""
+    api_secret: ""
+    access_token: ""
+  angelone:
+    api_key: ""
+    client_id: ""
+    password: ""
+    totp_secret: ""
+  mock:
+    delay_ms: 50
+
+llm:
+  active: "mock"  # Options: openai, ollama, mock
+  openai:
+    api_key: ""
+    model: "gpt-4o-mini"
+    temperature: 0.2
+  ollama:
+    base_url: "http://localhost:11434"
+    model: "llama3.2"
+  mock:
+    sentiment_variance: 0.3
+
+agents:
+  rsi:
+    enabled: true
+    weight: 0.20
+    period: 14
+    oversold_threshold: 30
+    overbought_threshold: 70
+  moving_average:
+    enabled: true
+    weight: 0.20
+    sma_fast: 20
+    sma_slow: 50
+    ema_period: 9
+  smart_money:
+    enabled: true
+    weight: 0.25
+    lookback_candles: 20
+  volume:
+    enabled: true
+    weight: 0.15
+    volume_threshold: 1.5
+  news_sentiment:
+    enabled: true
+    weight: 0.20
+
+risk:
+  min_confidence: 0.45
+  atr_sl_multiplier: 1.5
+  atr_target_multiplier: 2.5
+  max_risk_per_trade: 0.02
+
+scanner:
+  default_universe: "NIFTY50"  # Options: NIFTY50, BANKNIFTY, ALL
+  max_symbols: 30
+  batch_size: 6
+  timeframe: "15m"
+  top_n_results: 20
+  min_confidence_threshold: 0.40
+
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+
+ui:
+  port: 8501
+  theme: "dark"
+  page_title: "AI Trading System"
